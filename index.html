@@ -6,12 +6,29 @@
     <title>Lucas</title>
 </head>
 <body>
-    <p>
-        I'm <b>lucas</b>. A second year student from SE, CAMT.
-    </p>
-    <p>
-        conctact : abc@gmail.com
-    </p>
-    <img src="./camt.png" width="300" height="200">
+    <label for="vision">Choose what you want to see:</label>
+    <select id="vision">
+        <option value="">-- Select --</option>
+        <option value="me">Me</option>
+        <option value="spidy">Spidy</option>
+    </select>
+
+    <div id="me" style="display: none; margin-top: 15px;">
+        <p>I'm <b>Lucas</b>. A second year student from SE, CAMT.</p>
+        <p>Contact: abc@gmail.com</p>
+        <img src="./camt.png" width="300" height="200" alt="CAMT">
+    </div>
+
+    <script>
+        const selectBox = document.getElementById("vision");
+        selectBox.addEventListener("change", function () {
+            document.getElementById("me").style.display = "none";
+            document.getElementById("spidy").style.display = "none";
+
+            if (this.value !== "") {
+                document.getElementById(this.value).style.display = "block";
+            }
+        });
+    </script>
 </body>
 </html>
